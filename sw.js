@@ -2,10 +2,10 @@
 // Cache only public, static app assets. Never cache Supabase requests, tokens or records.
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = 'stash-shell:' + SCOPE.pathname + ':';
-const VERSION = '2026-12-27-app-2';
+const VERSION = '2026-12-27-app-3';
 const SHELL = PREFIX + VERSION;
 const MODULES = 'stash-sdk:' + SCOPE.pathname + ':supabase-2.95.3';
-const paths = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
+const paths = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/mark.png'];
 const shellURLs = paths.map(p=>new URL(p,SCOPE).href);
 const appURL = new URL('./index.html',SCOPE).href;
 const startURL = new URL('./', SCOPE).href;
