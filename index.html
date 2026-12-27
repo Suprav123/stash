@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#012116"><title>Stash</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root {
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#012116"><title>Stash</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192-v4.png"><link rel="apple-touch-icon" href="icons/icon-192-v4.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root {
   color-scheme: dark;
   --bg: #101217;
   --side: #13161d;
@@ -443,6 +443,77 @@ body{background:radial-gradient(ellipse at 84% 0%,#1c3422 0,transparent 32%),var
 </style><style>#income-person-fields[hidden]{display:none!important}
 @media(display-mode:standalone){.app-layout{min-height:100dvh}.mobile-header{padding-top:max(17px,env(safe-area-inset-top))}.bottom-nav{padding-bottom:max(9px,env(safe-area-inset-bottom))}.auth-shell{min-height:100dvh;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}}
 .stash-launch{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;background:#012116;color:#b3f8bc;font-size:20px;font-weight:700}.stash-launch img{width:144px;height:144px;border-radius:26px}.stash-launch small{font-size:12px;font-weight:500;color:#a0b8a5}
+
+/* v4: two matched, labelled shortcut tiles and a lavender bank-style reminder view. */
+.section-shortcut{--shortcut-color:#f4fa09;position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:62px;min-height:59px;padding:0 0 2px;border:0;background:transparent!important;box-shadow:none!important;color:#f3f5e9;cursor:pointer;white-space:nowrap}
+.section-shortcut-reminders{--shortcut-color:#d8abf5}
+.section-shortcut-tile{position:relative;display:grid;place-items:center;flex:none;width:43px;height:41px;border-radius:13px;background:linear-gradient(150deg,#f9ff08,#f0f90b);color:#161a12;box-shadow:inset 0 0 0 1px #ffffff30;transition:transform .16s ease,filter .16s ease}
+.section-shortcut-reminders .section-shortcut-tile{background:linear-gradient(140deg,#d59ef4,#dcb2f5);color:#1b1324}
+.section-shortcut-tile svg{width:29px;height:29px;flex:none}
+.section-shortcut-name{display:block;font-size:11px;font-weight:720;line-height:1.15;letter-spacing:-.12px;color:#f3f5e9}
+.section-shortcut:hover .section-shortcut-tile{filter:brightness(1.08)}
+.section-shortcut:active .section-shortcut-tile{transform:scale(.94)}
+.section-shortcut.selected .section-shortcut-tile{outline:2px solid var(--shortcut-color);outline-offset:3px}
+.section-shortcut.selected .section-shortcut-name{color:var(--shortcut-color)}
+.section-shortcut-count{position:absolute;z-index:1;right:-6px;top:-6px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#f8f6ed;color:#171817;border:1.5px solid #19251b;font-size:10px;font-weight:850;line-height:1}
+.section-shortcut-reminders.shortcut-due .section-shortcut-count{background:#f9ed61;color:#1e1a0c}
+.header-tools,.topbar-right{gap:9px}
+.mobile-header{align-items:center}
+.reminder-alert-layout{--rem-accent:#d8abf5;--rem-bg:#100d14;--rem-card:#1d1723;--rem-muted:#cbbbd6;background:var(--rem-bg)}
+.reminder-alert-layout .view-reminders{--text:#f3eaf8;--muted:var(--rem-muted);--line:#40334a;--surface:var(--rem-card);--surface-2:#302639;--hover:#3e3048;--green:var(--rem-accent);background:var(--rem-bg);min-height:100vh}
+.reminder-alert-layout .stash-mark{background:var(--rem-accent)}
+.reminder-alert-layout .sidebar{background:#19131f;border-color:#3b2e46}
+.reminder-alert-layout .nav-item.active{background:#392a48;color:var(--rem-accent)}
+.reminder-alert-layout .sidebar-bottom{background:#211929;border-color:#40334a}
+.reminder-alert-layout .bottom-nav{background:#211927;border-color:#40334a}
+.reminder-alert-layout .bottom-nav button{color:#c7b8cf}
+.reminder-alert-layout .tag{background:#271e30;color:#d3c2e2;border-color:#483659}
+.reminder-alert-layout .topbar h1{visibility:hidden}
+.reminder-alert-layout .content{padding-top:8px}
+.reminder-bank-page .bank-heading h1{color:var(--rem-accent)}
+.reminder-bank-page .bank-pending-pill{background:var(--rem-accent);color:#201629}
+.reminder-bank-page .bank-tabbar{border-color:#40334a}
+.reminder-bank-page .bank-tab{color:#e6dbed}
+.reminder-bank-page .bank-tab.active{color:var(--rem-accent)}
+.reminder-bank-page .bank-tab.active:after{background:var(--rem-accent)}
+.reminder-create{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:12px 16px;min-height:48px;margin:0 0 17px;border-radius:999px;border:1px solid var(--rem-accent);background:var(--rem-accent);color:#201629;font-weight:780;font-size:15px;cursor:pointer}
+.reminder-create:hover{filter:brightness(1.07)}
+.reminder-bank-page .bank-alert-card{background:var(--rem-card);border-color:#362b40;border-left-color:var(--rem-accent);color:#f3eaf8}
+.reminder-bank-page .bank-alert-card.reviewed{border-left-color:#675674}
+.reminder-bank-page .bank-alert-icon{background:#392b47;border-color:#4b385c;color:var(--rem-accent)}
+.reminder-bank-page .bank-alert-sub{color:var(--rem-muted)}
+.reminder-bank-page .reminder-card-amount{color:var(--rem-accent)}
+.reminder-bank-page .reminder-card-due .bank-alert-sub{color:#f4d894}
+.reminder-bank-page .bank-alert-actions button{color:#e4d5ed}
+.reminder-bank-page .bank-alert-actions .bank-accept{color:var(--rem-accent)}
+.reminder-bank-page .bank-check{background:var(--rem-accent);color:#201629}
+.reminder-card-tools{display:flex;align-items:center;gap:6px}
+.reminder-card-tools button{display:grid;place-items:center;width:38px;height:38px;padding:0!important;border-radius:12px}
+.reminder-card-tools button:hover{background:#392b47}
+.reminder-bank-page .bank-empty{color:var(--rem-muted);border-color:#4b3b58}
+.reminder-bank-page .bank-empty svg{color:var(--rem-accent)}
+.reminder-bank-foot{margin:17px 0 0;color:#b5a4c0;font-size:12px;line-height:1.55}
+.reminder-modal{background:#21192a;border-color:#49385a;--green:#d8abf5}
+.reminder-modal .btn-primary{background:#d8abf5;color:#201629;border-color:#d8abf5}
+.reminder-modal .field{background:#302539;border-color:#49385a}
+@media(max-width:740px){
+ .mobile-header .header-tools{gap:8px}
+ .mobile-header .section-shortcut{width:55px;min-height:54px}
+ .mobile-header .section-shortcut-name{font-size:10.5px}
+ .mobile-header .section-shortcut-tile{width:39px;height:38px;border-radius:11.5px}
+ .mobile-header .section-shortcut-tile svg{width:27px;height:27px}
+ .reminder-alert-layout .view-reminders .topbar{display:none}
+ .reminder-alert-layout .content{padding:8px 16px 30px}
+}
+@media(max-width:350px){
+ .mobile-header .header-tools{gap:4px}
+ .mobile-header .section-shortcut{width:50px}
+ .mobile-header .section-shortcut-tile{width:36px;height:35px;border-radius:11px}
+ .mobile-header .section-shortcut-name{font-size:10px}
+ .reminder-bank-page .bank-tab{padding-left:11px;padding-right:11px}
+}
+@media(prefers-reduced-motion:reduce){.section-shortcut-tile{transition:none}}
+
 </style></head>
 <body><div id="app" role="application" aria-label="Stash personal finance dashboard"><div class="stash-launch"><img src="icons/icon-192.png" alt="Stash"><small>Opening your workspace…</small></div></div><div id="overlay-root"></div><div id="toast-root" aria-live="polite" aria-atomic="true"></div><noscript>Enable JavaScript to use Stash.</noscript><script>/* My Money v6.0 — daily-use interface, compatible with v5 backups.
    Local mode: browser storage. Cloud mode: Supabase Auth + owner-only RLS.
@@ -560,6 +631,7 @@ return {version:6,settings:{...base.settings,...updatedSettings},trash:Array.isA
 function nextSequence(){state.lastSequence=(state.lastSequence||0)+1;return state.lastSequence;}
 function loadLocal(){try{const s=localStorage.getItem(KEY);return s?normalise(JSON.parse(s)):makeState();}catch(e){console.warn('Unable to load local storage',e);return makeState();}}
 let state=makeState();
+let reminderTab='pending';
 let currentView='home', selectedMonth=monthNow(), insightFilter='mine', txFilter='mine', searchText='', modalOpen=false;
 let busy=false, isCloud=false, sb=null, user=null, remoteRevision=-1, cloudLoading=false, cloudError="";
 const app=document.getElementById('app'), overlay=document.getElementById('overlay-root'), toastRoot=document.getElementById('toast-root');
@@ -712,8 +784,8 @@ function render(){if(cloudLoading){app.innerHTML=`<div class="auth-shell"><div c
  if(isCloud&&!user){renderAuth();return;}
  const titles={home:['Overview',''],transactions:['Transactions',''],bills:['Bills & reserves',''],insights:['Insights',''],settings:['Settings',''],reminders:['Reminders',''],'bank-alerts':['Bank alerts','']};
  const [title,subtitle]=titles[currentView];const content={home:renderHome,transactions:renderTransactions,bills:renderBills,insights:renderInsights,settings:renderSettings,reminders:renderReminders,'bank-alerts':renderBankAlerts}[currentView]();
- document.querySelector('meta[name="theme-color"]').content=currentView==='bank-alerts'?'#0c0c09':'#012116';
- app.innerHTML=`<div class="app-layout ${currentView==='bank-alerts'?'bank-alert-layout':''}"><aside class="sidebar">${brand()}<nav class="nav-list" aria-label="Main navigation">${NAV.map(navItem).join('')}${navItem('bank-alerts')}</nav><div class="sidebar-bottom">${badgeForView()}<div class="mode-desc">${isCloud?'Your private workspace':CAN_SAVE_LOCALLY?'Saved in this browser.':'Browser storage unavailable.'}</div></div></aside><main class="main-area view-${currentView}"><div class="mobile-header">${brand()}<div class="header-tools">${reminderShortcut()}${bankShortcut()}</div></div>${pageHeader(title,subtitle)}<div class="content">${conflict||syncMessage?`<div class="notice ${conflict?'':'info'}"><div>${escapeHtml(syncMessage)} ${conflict?'<button class="btn btn-secondary btn-small" data-action="export-json">Export pending JSON</button>':''}</div></div>`:''}${content}</div></main>${bottomNav()}</div>`;
+ document.querySelector('meta[name="theme-color"]').content=currentView==='bank-alerts'?'#0c0c09':currentView==='reminders'?'#100d14':'#012116';
+ app.innerHTML=`<div class="app-layout ${currentView==='bank-alerts'?'bank-alert-layout':currentView==='reminders'?'reminder-alert-layout':''}"><aside class="sidebar">${brand()}<nav class="nav-list" aria-label="Main navigation">${NAV.map(navItem).join('')}${navItem('bank-alerts')}</nav><div class="sidebar-bottom">${badgeForView()}<div class="mode-desc">${isCloud?'Your private workspace':CAN_SAVE_LOCALLY?'Saved in this browser.':'Browser storage unavailable.'}</div></div></aside><main class="main-area view-${currentView}"><div class="mobile-header">${brand()}<div class="header-tools">${reminderShortcut()}${bankShortcut()}</div></div>${pageHeader(title,subtitle)}<div class="content">${conflict||syncMessage?`<div class="notice ${conflict?'':'info'}"><div>${escapeHtml(syncMessage)} ${conflict?'<button class="btn btn-secondary btn-small" data-action="export-json">Export pending JSON</button>':''}</div></div>`:''}${content}</div></main>${bottomNav()}</div>`;
 }
 // Actuals are calendar-date based, not transaction creation time. Weeks begin Monday.
 function spendingGuide(l,date=today()){
@@ -781,9 +853,19 @@ function bankMerchant(a){
  return m?m[1].trim().slice(0,100):'';
 }
 function bankLabel(a){return bankMerchant(a)||(a.direction==='debit'?'Bank debit':'Bank credit');}
+function sectionShortcutGlyph(kind,size=28){
+ const drawing=kind==='reminders'
+  ?'<path d="M20 5.3C22.1 15.3 25.6 19 35.4 22.3C25.6 25.9 22.1 29.8 20 40C17.9 29.8 14.4 25.9 4.6 22.3C14.4 19 17.9 15.3 20 5.3Z"/><path d="M38 4.6q1.2 4.5 5.7 5.7Q39.2 11.5 38 16q-1.2-4.5-5.7-5.7Q36.8 9.1 38 4.6Z" stroke-width="2.3" fill="currentColor"/>'
+  :'<rect x="4.5" y="8.2" width="39" height="29.6" rx="5"/><path d="m6 13 17 14 19-14"/><path d="m25.3 8.4-4.5 8.1h5.5l-3 7.3 9-12.1h-5l2.5-3.3Z" fill="currentColor" stroke="none"/>';
+ return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawing}</svg>`;
+}
+function sectionShortcut(kind,opened,count,due=false){
+ const reminders=kind==='reminders',name=reminders?'Reminders':'Alerts',label=opened?`Return to Home from ${name}`:`${name}, ${count} pending${due?', reminders due':''}`;
+ return `<button type="button" class="section-shortcut ${reminders?'section-shortcut-reminders':'section-shortcut-alerts'} ${opened?'selected':''} ${due?'shortcut-due':''}" data-action="${reminders?'toggle-reminders':'toggle-bank-alerts'}" aria-label="${label}" aria-pressed="${opened}" title="${label}"><span class="section-shortcut-tile">${sectionShortcutGlyph(kind)}${count?`<span class="section-shortcut-count">${count>99?'99+':count}</span>`:''}</span><span class="section-shortcut-name">${name}</span></button>`;
+}
 function bankShortcut(){
  const opened=currentView==='bank-alerts',count=bankOwner===user?.id?bankPending.length:0;
- return `<button type="button" class="bank-shortcut ${opened?'selected':''}" data-action="toggle-bank-alerts" aria-label="${opened?'Return to Home':`Bank alerts, ${count} pending`}" title="${opened?'Return to Home':'Bank alerts'}">${icon(opened?'home':'bankInbox',21)}<span class="bank-shortcut-label">${opened?'Home':'Bank alerts'}</span>${count?`<span class="bank-count">${count>99?'99+':count}</span>`:''}</button>`;
+ return sectionShortcut('alerts',opened,count);
 }
 function bankAlertCard(a){
  const pendingAlert=a.status==='pending',disabled=!navigator.onLine||bankSubmitting||!bankLoaded||!!bankError,kind=a.direction==='debit'?'debit':'credit';
@@ -900,9 +982,23 @@ async function bankChange(id,fn,success){
 }
 
 function reminderDue(r){return !!r.due&&!r.done&&new Date(r.due).getTime()<=Date.now();}
-function reminderShortcut(){const active=state.reminders.filter(r=>!r.done),due=active.filter(reminderDue).length,opened=currentView==='reminders';const label=opened?'Return to Home':`Reminders, ${active.length} pending${due?`, ${due} due`:''}`;return `<button type="button" class="reminder-header-btn ${due?'reminder-due':''} ${opened?'selected':''}" data-action="toggle-reminders" aria-label="${label}" title="${label}">${opened?icon('home',18):`<span class="reminder-sparkles">${icon('sparkles',18)}</span>`}<span>${opened?'Home':'Reminders'}</span>${!opened&&active.length?`<span class="reminder-header-count">${active.length>99?'99+':active.length}</span>`:''}</button>`;}
+function reminderShortcut(){
+ const active=state.reminders.filter(r=>!r.done);
+ return sectionShortcut('reminders',currentView==='reminders',active.length,active.some(reminderDue));
+}
 function reminderDate(r){if(!r.due)return 'No timer';const d=new Date(r.due);return Number.isNaN(d.getTime())?'No timer':new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(d);}
-function renderReminders(){const sorted=[...state.reminders].sort((a,b)=>Number(a.done)-Number(b.done)||((a.due||'9999').localeCompare(b.due||'9999'))||String(b.created).localeCompare(String(a.created)));return `<div class="reminder-page"><div class="page-heading"><span></span><span class="reminder-count">${sorted.filter(r=>!r.done).length} pending</span></div><button class="btn reminder-add" data-action="new-reminder">${icon('plus',22)} Add a reminder</button><div class="reminder-grid">${sorted.filter(r=>!r.done).map(r=>`<article class="reminder-note ${r.done?'completed':''} ${reminderDue(r)?'due':''}"><div class="reminder-note-top">${icon(r.due?'calendar':'receipt',19)}<button class="icon-btn" aria-label="Edit reminder" data-action="edit-reminder" data-id="${escapeHtml(r.id)}">${icon('edit',16)}</button></div><div class="reminder-text">${escapeHtml(r.text)}</div>${r.amount!==null?`<div class="reminder-amount">${fmt(r.amount)}</div>`:''}<small class="reminder-date">${r.done?'Completed':reminderDue(r)?'Due · '+reminderDate(r):reminderDate(r)}</small><div class="reminder-note-actions">${r.done?`<button data-action="reopen-reminder" data-id="${escapeHtml(r.id)}">Reopen</button>`:`<button data-action="complete-reminder" data-id="${escapeHtml(r.id)}">${icon('check',16)} Done</button>`}<button aria-label="Delete reminder" data-action="delete-reminder" data-id="${escapeHtml(r.id)}">${icon('trash',16)}</button></div></article>`).join('')}</div>${sorted.some(r=>r.done)?`<details class="completed-reminders"><summary>Completed (${sorted.filter(r=>r.done).length})</summary><div class="reminder-grid">${sorted.filter(r=>r.done).map(r=>`<article class="reminder-note ${r.done?'completed':''} ${reminderDue(r)?'due':''}"><div class="reminder-note-top">${icon(r.due?'calendar':'receipt',19)}<button class="icon-btn" aria-label="Edit reminder" data-action="edit-reminder" data-id="${escapeHtml(r.id)}">${icon('edit',16)}</button></div><div class="reminder-text">${escapeHtml(r.text)}</div>${r.amount!==null?`<div class="reminder-amount">${fmt(r.amount)}</div>`:''}<small class="reminder-date">${r.done?'Completed':reminderDue(r)?'Due · '+reminderDate(r):reminderDate(r)}</small><div class="reminder-note-actions">${r.done?`<button data-action="reopen-reminder" data-id="${escapeHtml(r.id)}">Reopen</button>`:`<button data-action="complete-reminder" data-id="${escapeHtml(r.id)}">${icon('check',16)} Done</button>`}<button aria-label="Delete reminder" data-action="delete-reminder" data-id="${escapeHtml(r.id)}">${icon('trash',16)}</button></div></article>`).join('')}</div></details>`:''}${!sorted.length?`<div class="small-empty">${icon('calendar',26)}No reminders yet.</div>`:''}<p class="reminder-foot">Reminders do not reserve or deduct money. Timers are checked while Stash is open.</p></div>`;}
+function reminderCard(r){
+ const completed=!!r.done,due=reminderDue(r),id=escapeHtml(r.id);
+ return `<article class="bank-alert-card reminder-card ${completed?'reviewed':''} ${due?'reminder-card-due':''}"><div class="bank-alert-main"><div class="bank-alert-icon">${r.due?icon('calendar',23):sectionShortcutGlyph('reminders',24)}</div><div><div class="bank-alert-name">${escapeHtml(r.text)}</div><div class="bank-alert-sub">${completed?'Completed':due?'Due · '+escapeHtml(reminderDate(r)):escapeHtml(reminderDate(r))}</div></div>${r.amount!==null&&r.amount!==undefined?`<div class="bank-alert-amount reminder-card-amount">${fmt(r.amount)}</div>`:''}</div><div class="bank-alert-actions"><div class="reminder-card-tools"><button type="button" data-action="edit-reminder" data-id="${id}" aria-label="Edit reminder" title="Edit reminder">${icon('edit',17)}</button><button type="button" data-action="delete-reminder" data-id="${id}" aria-label="Delete reminder" title="Delete reminder">${icon('trash',17)}</button></div>${completed?`<button type="button" class="bank-accept" data-action="reopen-reminder" data-id="${id}">${icon('bankRefresh',19)} Reopen</button>`:`<button type="button" class="bank-accept" data-action="complete-reminder" data-id="${id}"><span class="bank-check">${icon('check',19)}</span> Done</button>`}</div></article>`;
+}
+function renderReminders(){
+ const pending=state.reminders.filter(r=>!r.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||String(b.created).localeCompare(String(a.created)));
+ const completed=state.reminders.filter(r=>r.done).sort((a,b)=>String(b.doneAt||b.created).localeCompare(String(a.doneAt||a.created)));
+ const isPending=reminderTab==='pending',rows=isPending?pending:completed;
+ const empty=isPending?(state.reminders.length?'No pending reminders':'No reminders yet'):'No completed reminders yet';
+ return `<section class="bank-page reminder-bank-page"><div class="bank-heading"><h1>Reminders</h1><span class="bank-pending-pill">${pending.length} pending</span></div><div class="bank-tabbar" role="tablist" aria-label="Reminder history"><button type="button" role="tab" aria-selected="${isPending}" class="bank-tab ${isPending?'active':''}" data-action="reminder-tab" data-tab="pending">Pending</button><button type="button" role="tab" aria-selected="${!isPending}" class="bank-tab ${!isPending?'active':''}" data-action="reminder-tab" data-tab="completed">Completed</button></div>${isPending?`<button type="button" class="reminder-create" data-action="new-reminder">${icon('plus',22)} Add a reminder</button>`:''}<div class="bank-alert-list">${rows.length?rows.map(reminderCard).join(''):`<div class="bank-empty">${sectionShortcutGlyph('reminders',31)}<strong>${empty}</strong>${isPending?'<span>Create a reminder with an optional amount or timer.</span>':''}</div>`}</div>${isPending?'<p class="reminder-bank-foot">Reminders do not deduct money. Timers are checked while Stash is open.</p>':''}</section>`;
+}
+
 function openReminder(id=''){const r=state.reminders.find(r=>r.id===id);modalFrame(r?'Edit reminder':'New reminder','',`<form id="money-form" data-form="reminder" data-id="${escapeHtml(id)}"><div class="modal-body reminder-form"><label class="field-label" for="reminder-text">What do you want to remember?</label><textarea class="field" id="reminder-text" name="text" rows="3" maxlength="500" required placeholder="Something to remember later…">${escapeHtml(r?.text||'')}</textarea>${field('amount','Amount (optional, ₹)',r?.amount!=null?rupees(r.amount):'','number','min="0" step="0.01" inputmode="decimal"')}<label class="reminder-timer"><span>${icon('calendar',19)} Add a timer</span><input type="checkbox" name="timer" ${r?.due?'checked':''}></label><div id="timer-fields" ${r?.due?'':'hidden'}>${field('due','Remind me on',r?.due||'','datetime-local',r?.due?'required':'')}</div></div>${footer('Save reminder')}</form>`,'','reminder');}
 function openReminderComplete(id){const r=state.reminders.find(x=>x.id===id&&!x.done);if(!r)return;modalFrame('Complete reminder','',`<div class="modal-body reminder-form"><p>${escapeHtml(r.text)}</p><div class="reminder-complete-buttons"><button class="btn btn-primary" data-action="reminder-expense" data-id="${escapeHtml(id)}">Record as expense</button><button class="btn btn-ghost" data-action="reminder-done" data-id="${escapeHtml(id)}">Just mark done</button></div></div>`,'','reminder');}
 function renderPastHome(){
@@ -1029,7 +1125,7 @@ async function prepareAppCache(){
 }
 function renderSettings(){const l=getLedger();
  return `<div class="settings-stack">
- <div class="card"><div class="card-title"><h2>Backup & export</h2><span class="tag">App edition · v3</span></div><div class="flex-row"><button class="btn btn-primary btn-small" data-action="export-json">${icon('download',15)} Export JSON</button><button class="btn btn-ghost btn-small" data-action="import-json">${icon('upload',15)} Import JSON</button><button class="btn btn-ghost btn-small" data-action="export-csv">${icon('download',15)} Export CSV</button></div>${renderImportArchives()}</div>
+ <div class="card"><div class="card-title"><h2>Backup & export</h2><span class="tag">App edition · v4</span></div><div class="flex-row"><button class="btn btn-primary btn-small" data-action="export-json">${icon('download',15)} Export JSON</button><button class="btn btn-ghost btn-small" data-action="import-json">${icon('upload',15)} Import JSON</button><button class="btn btn-ghost btn-small" data-action="export-csv">${icon('download',15)} Export CSV</button></div>${renderImportArchives()}</div>
  <div class="card"><div class="card-title"><h2>Protected money</h2>${privacyButton('settings')}</div><div class="setting-line"><strong>Savings</strong><strong>${sensitiveAmount(l.savings,'settings')}</strong></div><div class="setting-line"><strong>Emergency fund</strong><strong>${sensitiveAmount(l.emergency,'settings')}</strong></div><div class="setting-line"><strong>Mom</strong><strong>${sensitiveAmount(l.mom,'settings')}</strong></div><button class="btn btn-secondary btn-small" data-action="transfer">${icon('transfer',15)} Move money</button></div>
  ${settingsExtras()}${renderAppSettings()}<div class="card"><div class="card-title"><h2>Storage</h2><button class="btn btn-secondary btn-small" data-action="sync-now">Sync now</button></div><div class="setting-line"><div class="setting-info"><strong>${isCloud?'Private sync':CAN_SAVE_LOCALLY?'Local browser storage':'Saving unavailable'}</strong><p>${isCloud?escapeHtml(user?.email||'Signed in'):CAN_SAVE_LOCALLY?'Export JSON regularly. Clearing browser data can erase records.':'Open in a browser that supports storage.'}</p></div>${isCloud?`<button class="btn btn-ghost btn-small" data-action="logout">Sign out</button>`:''}</div></div></div>`;
 }
@@ -1308,6 +1404,7 @@ document.addEventListener('click',async e=>{
  if(action==='backdrop' &&e.target!==b)return;
  if(action==='backdrop'||action==='close-modal'){closeModal();return;}
  if(action==='toggle-reminders'){currentView=currentView==='reminders'?'home':'reminders';searchText='';render();window.scrollTo(0,0);return;}
+ if(action==='reminder-tab'){reminderTab=b.dataset.tab==='completed'?'completed':'pending';render();return;}
  if(action==='nav'){currentView=b.dataset.view;searchText='';render();window.scrollTo(0,0);if(currentView==='bank-alerts')loadBankAlerts(true);return;}
  if(action==='previous-month'){selectedMonth=nextMonth(selectedMonth,-1);render();return;}
  if(action==='next-month'){if(selectedMonth<monthNow())selectedMonth=nextMonth(selectedMonth);render();return;}
